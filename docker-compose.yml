@@ -1,0 +1,9 @@
+services:
+  alert-ping-server:
+    build: .
+    container_name: alert-ping-server
+    restart: unless-stopped
+    env_file:
+      - .env
+    cap_add:
+      - NET_RAW
