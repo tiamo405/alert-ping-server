@@ -103,13 +103,13 @@ def format_message(host: str, success: bool, details: str) -> str:
     title_icon = "✅" if success else "⚠️"
     status_text = "PASS" if success else "FAIL"
     timestamp = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M:%S %Z")
+    details_block = f"\nDetails:\n{details}" if details else ""
     return (
         f"{title_icon} PING REPORT\n"
         f"Server: {host}\n"
         f"Status: {status_text}\n"
         f"Time: {timestamp}\n"
-        f"\n"
-        # f"Details:\n{details}"
+        f"{details_block}"
     )
 
 
@@ -122,6 +122,8 @@ def run_once() -> None:
     message = format_message(host, success, details)
 
     logging.info("Ping result for %s: %s", host, "up" if success else "down")
+    if not success:
+        print(message)
     send_telegram_message(token, channel_chat_id, message)
 
 
