@@ -100,7 +100,7 @@ def send_telegram_message(token: str, chat_id: str, message: str) -> None:
 
 
 def format_message(host: str, success: bool, details: str) -> str:
-    title_icon = "✅" if success else "⚠️"
+    title_icon = "✅" if success else "❌❌❌❌❌❌"
     status_text = "PASS" if success else "FAIL"
     timestamp = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M:%S %Z")
     details_block = f"\nDetails:\n{details}" if details else ""
